@@ -1,50 +1,48 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../api/axiosConfig"; // or wherever your axios instance is
 
-function Login() {
+export default function Login() {
+  const navigate = useNavigate();
 
-  const [email,setEmail] = useState("");
-  const [password,setPassword] = useState("");
+  const [credentials, setCredentials] = useState({
+    email: "",
+    password: ""
+  });
 
-  const login = async () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    const res = await fetch("http://localhost:8081/api/users/login",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body: JSON.stringify({email,password})
-    });
+    try {
+      await api.post("/auth/login", credentials);
 
-    if(!res.ok){
-      alert("Invalid credentials");
-      return;
+      // ✅ ADD THIS LINE HERE
+      navigate("/verify-otp");
+
+    } catch (error) {
+      console.error("Login failed", error);
     }
-
-    const data = await res.json();
-
-    localStorage.setItem("token", data.token);
-
-    window.location = "/dashboard";
-  }
+  };
 
   return (
-    <div>
-      <h2>Login</h2>
-
-      <input 
+    <form onSubmit={handleSubmit}>
+      <input
+        type="email"
         placeholder="Email"
-        onChange={e=>setEmail(e.target.value)}
+        onChange={(e) =>
+          setCredentials({ ...credentials, email: e.target.value })
+        }
       />
 
-      <input 
+      <input
         type="password"
         placeholder="Password"
-        onChange={e=>setPassword(e.target.value)}
+        onChange={(e) =>
+          setCredentials({ ...credentials, password: e.target.value })
+        }
       />
 
-      <button onClick={login}>Login</button>
-    </div>
-  )
+      <button type="submit">Login</button>
+    </form>
+  );
 }
-
-export default Login;

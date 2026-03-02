@@ -104,4 +104,38 @@ H2 In-memory database used for simplicity.
 Each service runs its own database instance.
 
 
+🚀 Enterprise Security Enhancements Added
 
+This project has been upgraded with security features:
+
+🔐 Multi-Factor Authentication
+
+Username + Password
+
+OTP verification before JWT issuance
+
+🔄 Refresh Token Mechanism
+
+Short-lived access tokens
+
+Rotating refresh tokens
+
+💸 Idempotent Transaction API
+
+Prevents duplicate money transfer
+
+Uses unique Idempotency-Key
+
+📜 Structured JSON Logging
+
+SIEM-ready log format
+
+Compatible with ELK, Splunk, QRadar
+
+🤖 AI-Powered Financial Report
+
+Integrated OpenAI API
+
+Generates financial summary insights
+
+Displayed in React dashboard

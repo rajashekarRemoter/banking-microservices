@@ -16,7 +16,17 @@ public class TransactionController {
 
     @PostMapping("/transfer")
     public Transaction transfer(@RequestBody Transaction tx){
+
+        // 1️⃣ Check if already processed
+        if (repo.existsByIdempotencyKey(tx.getIdempotencyKey())) {
+            return repo.findByIdempotencyKey(tx.getIdempotencyKey())
+                    .orElseThrow(() -> new RuntimeException("Transaction not found"));
+        }
+
+        // 2️⃣ Mark as transfer
         tx.setTransactionType("TRANSFER");
+
+        // 3️⃣ Save idempotency key (already coming from request)
         return repo.save(tx);
     }
 
